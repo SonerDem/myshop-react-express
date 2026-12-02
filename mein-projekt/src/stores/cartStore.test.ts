@@ -19,8 +19,7 @@ describe("cartStore", () => {
     useCartStore.setState({ items: [] });
   });
   it("fasst dieselbe Variante zu einer Position zusammen", () => {
-    // Arrange: ist schon erledigt, der Warenkorb ist leer (beforeEach)
-    
+
     //Den Hoodie zweimal in Schwarz, Größe M hinzufügen
     useCartStore.getState().addItem(hoodie, "Black", "M");
     useCartStore.getState().addItem(hoodie, "Black", "M");
@@ -28,6 +27,14 @@ describe("cartStore", () => {
     const items = useCartStore.getState().items;
     expect(items.length).toBe(1);
     expect(items[0].quantity).toBe(2);
+  });
+  it("Dasselbe Produkt in zwei Farben ergibt zwei getrennte Positionen.", () => {
+    useCartStore.getState().addItem(hoodie, "Black", "M");
+    useCartStore.getState().addItem(hoodie, "Gray", "M");
 
+    const items = useCartStore.getState().items;
+    expect(items.length).toBe(2);
+    expect(items[0].quantity).toBe(1);
+    expect(items[1].quantity).toBe(1);
   });
 });
