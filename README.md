@@ -1,6 +1,6 @@
 # MYSHOP – E-Shop mit React, Express und PostgreSQL
 
-🚧 **Status:** in aktiver Entwicklung – neue Features kommen nach und nach dazu.
+**Status:** in aktiver Entwicklung – neue Features kommen nach und nach dazu.
 
 Ein kleiner Online-Shop für Kleidung und Sneaker, den ich als Portfolio-Projekt gebaut habe.
 Das Frontend ist eine React-App, das Backend eine Express-API, die ihre Daten mit Prisma
@@ -14,8 +14,8 @@ in einer PostgreSQL-Datenbank speichert.
 ## Screenshots
 
 <!-- TODO: Screenshots in docs/screenshots/ ablegen und hier einbinden, z. B.:
-![Startseite](docs/screenshots/startseite.png)
-![Warenkorb](docs/screenshots/warenkorb.png)
+[Startseite](docs/screenshots/startseite.png)
+[Warenkorb](docs/screenshots/warenkorb.png)
 -->
 _Screenshots folgen._
 
