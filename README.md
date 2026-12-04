@@ -14,9 +14,12 @@ in einer PostgreSQL-Datenbank speichert.
 ## Screenshots
 
 ![Startseite](mein-projekt/docs/startseite.png)
+
 ![Warenkorb](mein-projekt/docs/warenkorb.png)
+
 ![Produkt](mein-projekt/docs/produktdetail.png)
-![Login](mein-projekt/docs/angemeldet.png)
+
+![Angemeldet](mein-projekt/docs/angemeldet.png)
 
 ## Features
 
