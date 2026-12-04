@@ -14,8 +14,8 @@ in einer PostgreSQL-Datenbank speichert.
 ## Screenshots
 
 
-[Startseite](mein-projekt/docs/startseite.png)
-[Warenkorb](mein-projekt/docs/warenkorb.png)
+![Startseite](mein-projekt/docs/startseite.png)
+![Warenkorb](mein-projekt/docs/warenkorb.png)
 
 
 
