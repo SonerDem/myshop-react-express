@@ -100,6 +100,7 @@ cp .env.example .env
 | `DATABASE_URL` | Verbindung zur PostgreSQL-Datenbank |
 | `SHADOW_DATABASE_URL` | Optional, nur für `prisma migrate dev` |
 | `SESSION_SECRET` | Zufälliger, geheimer Schlüssel für die Session-Cookies |
+| `PORT` | Optional, Port des Servers (Standard: 3000) |
 
 Datenbank vorbereiten:
 
@@ -112,8 +113,10 @@ npm run db:seed             # Beispielprodukte einfügen
 Server starten (läuft auf http://localhost:3000):
 
 ```bash
-npx tsx src/index.ts
+npm run dev     # startet bei Code-Änderungen automatisch neu
 ```
+
+Ohne automatischen Neustart, wie auf einem Server: `npm start`.
 
 ### 3. Frontend starten
 

@@ -15,7 +15,8 @@ declare module "express-session" {
 }
 
 const app = express();
-const PORT = 3000;
+// Hoster geben den Port über die Umgebungsvariable PORT vor, lokal gilt 3000.
+const PORT = Number(process.env.PORT) || 3000;
 const sessionSecret = process.env.SESSION_SECRET;
 const databaseUrl = process.env.DATABASE_URL;
 
