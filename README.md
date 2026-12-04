@@ -13,11 +13,11 @@ in einer PostgreSQL-Datenbank speichert.
 
 ## Screenshots
 
-<!-- TODO: Screenshots in docs/screenshots/ ablegen und hier einbinden, z. B.:
+
 [Startseite](mein-projekt/docs/startseite.png)
 [Warenkorb](mein-projekt/docs/warenkorb.png)
--->
-_Screenshots folgen._
+
+
 
 ## Features
 
