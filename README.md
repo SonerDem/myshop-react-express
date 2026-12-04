@@ -14,8 +14,8 @@ in einer PostgreSQL-Datenbank speichert.
 ## Screenshots
 
 <!-- TODO: Screenshots in docs/screenshots/ ablegen und hier einbinden, z. B.:
-[Startseite](docs/screenshots/startseite.png)
-[Warenkorb](docs/screenshots/warenkorb.png)
+[Startseite](mein-projekt/docs/screenshots/startseite.png)
+[Warenkorb](mein-projekt/docs/screenshots/warenkorb.png)
 -->
 _Screenshots folgen._
 
