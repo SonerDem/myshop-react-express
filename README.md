@@ -9,15 +9,14 @@ in einer PostgreSQL-Datenbank speichert.
 > **Hinweis:** Eine Kasse mit echter Zahlung ist bewusst nicht enthalten. Der Button
 > „Zur Kasse“ ist deaktiviert. Es werden keine Bestellungen oder Zahlungsdaten verarbeitet.
 
-**Live-Demo:** _folgt_ <!-- TODO: Link einfügen -->
+**Live-Demo:** _folgt_
 
 ## Screenshots
 
-
 ![Startseite](mein-projekt/docs/startseite.png)
 ![Warenkorb](mein-projekt/docs/warenkorb.png)
-
-
+![Produkt](mein-projekt/docs/productdetail.png)
+![Login](mein-projekt/docs/angemeldet.png)
 
 ## Features
 
