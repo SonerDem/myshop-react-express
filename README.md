@@ -15,7 +15,7 @@ in einer PostgreSQL-Datenbank speichert.
 
 ![Startseite](mein-projekt/docs/startseite.png)
 ![Warenkorb](mein-projekt/docs/warenkorb.png)
-![Produkt](mein-projekt/docs/productdetail.png)
+![Produkt](mein-projekt/docs/produktdetail.png)
 ![Login](mein-projekt/docs/angemeldet.png)
 
 ## Features
