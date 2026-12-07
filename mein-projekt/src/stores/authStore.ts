@@ -24,7 +24,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
   logout: async () => {
     set({ loggingOut: true, error: "" });
     try {
-      const response = await fetch("http://localhost:3000/api/logout", {
+      const response = await fetch("/api/logout", {
         method: "POST",
         credentials: "include",
       });
@@ -42,7 +42,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
   loadUser: async (signal) => {
     set({ loading: true, error: "" });
     try {
-      const response = await fetch("http://localhost:3000/api/me", {
+      const response = await fetch("/api/me", {
         credentials: "include",
         ...(signal ? { signal } : {}),
       });

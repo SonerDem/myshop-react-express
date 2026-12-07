@@ -128,10 +128,24 @@ npm install
 npm run dev
 ```
 
-Die App läuft dann auf http://localhost:5173.
+Die App läuft dann auf http://localhost:5173. Anfragen an `/api` leitet Vite an den Server
+auf Port 3000 weiter, deshalb muss der Server parallel laufen.
+
+### Wie im Live-Betrieb starten
+
+Im Live-Betrieb liefert der Express-Server das gebaute Frontend selbst aus.
+So lässt sich das lokal nachstellen:
+
+```bash
+cd mein-projekt
+npm run build      # Frontend nach dist/ bauen
+cd server
+npm start
+```
+
+Der ganze Shop läuft dann auf http://localhost:3000.
 
 ## Bekannte Grenzen und nächste Schritte
 
 - Keine Kasse und keine Bestellungen (bewusst, siehe Hinweis oben)
-- Die API-Adresse `http://localhost:3000` ist im Frontend fest eingetragen
 - Noch keine automatisierten Tests

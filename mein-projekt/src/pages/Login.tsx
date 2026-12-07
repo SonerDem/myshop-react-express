@@ -17,12 +17,12 @@ function Login() {
     event.preventDefault();
     setSubmitting(true);
     try {
-      const response = await fetch("http://localhost:3000/api/login", {
+      const response = await fetch("/api/login", {
         method: "POST",
         credentials: "include",
         headers: {"Content-Type": "application/json",},
         body: JSON.stringify({ email, password }),
-    })
+      });
       const data = await response.json();
       if (response.ok) {
         setError("");

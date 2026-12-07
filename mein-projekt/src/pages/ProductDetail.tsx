@@ -25,7 +25,7 @@ function ProductPage({ id }: { id: number }) {
     async function loadProduct() {
       try {
         if (!Number.isInteger(id) || id <= 0) throw new Error("Ungültige Produkt-ID.");
-        const response = await fetch(`http://localhost:3000/api/products/${id}`, { signal: controller.signal });
+        const response = await fetch(`/api/products/${id}`, { signal: controller.signal });
         if (response.status === 404) throw new Error("Produkt nicht gefunden.");
         if (!response.ok) throw new Error("Produkt konnte nicht geladen werden.");
         setProduct(await response.json());
