@@ -6,6 +6,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcrypt";
 import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
+import path from "node:path";
 
 // Sagt TypeScript, welche Daten wir in der Session speichern.
 declare module "express-session" {
@@ -17,6 +18,7 @@ declare module "express-session" {
 const app = express();
 // Hoster geben den Port über die Umgebungsvariable PORT vor, lokal gilt 3000.
 const PORT = Number(process.env.PORT) || 3000;
+const distPath = path.join(import.meta.dirname, "..", "..", "dist");
 const sessionSecret = process.env.SESSION_SECRET;
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -55,6 +57,8 @@ app.use(session({
     maxAge: 1000 * 60 * 60 * 24,
   },
 }));
+
+
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -192,6 +196,16 @@ app.get("/api/products/:id", async (req, res) => {
     console.error("Fehler beim Laden des Produkts:", error);
     res.status(500).json({ error: "Produkt konnte nicht geladen werden." });
   }
+});
+
+app.use(express.static(distPath));
+
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "Nicht gefunden." });
+});
+
+app.get("/{*alles}", (req, res) => {
+  res.sendFile(path.join(distPath, "index.html"));
 });
 
 app.listen(PORT, () => {
