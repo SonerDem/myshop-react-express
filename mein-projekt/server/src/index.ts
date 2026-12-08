@@ -1,11 +1,11 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
 import { PrismaClient } from "./generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcrypt";
 import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
+import path from "node:path";
 
 // Sagt TypeScript, welche Daten wir in der Session speichern.
 declare module "express-session" {
@@ -14,8 +14,12 @@ declare module "express-session" {
   }
 }
 
+
+
 const app = express();
-const PORT = 3000;
+// Hoster geben den Port über die Umgebungsvariable PORT vor, lokal gilt 3000.
+const PORT = Number(process.env.PORT) || 3000;
+const distPath = path.join(import.meta.dirname, "..", "..", "dist");
 const sessionSecret = process.env.SESSION_SECRET;
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -31,10 +35,8 @@ const adapter = new PrismaPg({
 const prisma = new PrismaClient({ adapter });
 const PgSessionStore = connectPgSimple(session);
 
-app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:4173"],
-  credentials: true,
-}));
+// Wenn der Server hinter einem Reverse Proxy läuft, muss Express diesem vertrauen, damit die Session-Cookies korrekt gesetzt werden.
+app.set("trust proxy", 1);
 
 app.use(express.json());
 
@@ -54,6 +56,8 @@ app.use(session({
     maxAge: 1000 * 60 * 60 * 24,
   },
 }));
+
+
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -191,6 +195,16 @@ app.get("/api/products/:id", async (req, res) => {
     console.error("Fehler beim Laden des Produkts:", error);
     res.status(500).json({ error: "Produkt konnte nicht geladen werden." });
   }
+});
+
+app.use(express.static(distPath));
+
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "Nicht gefunden." });
+});
+
+app.get("/{*alles}", (req, res) => {
+  res.sendFile(path.join(distPath, "index.html"));
 });
 
 app.listen(PORT, () => {
