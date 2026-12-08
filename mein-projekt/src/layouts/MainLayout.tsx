@@ -24,7 +24,6 @@ function MainLayout() {
       <footer className="footer">
         <div className="shell footer__inner">
           <Link className="brand" to="/">MYSHOP<span className="brand__period">.</span></Link>
-          <p>© {new Date().getFullYear()} MYSHOP</p>
         </div>
       </footer>
     </div>
