@@ -14,6 +14,8 @@ declare module "express-session" {
   }
 }
 
+
+
 const app = express();
 // Hoster geben den Port über die Umgebungsvariable PORT vor, lokal gilt 3000.
 const PORT = Number(process.env.PORT) || 3000;
@@ -32,6 +34,9 @@ const adapter = new PrismaPg({
 
 const prisma = new PrismaClient({ adapter });
 const PgSessionStore = connectPgSimple(session);
+
+// Wenn der Server hinter einem Reverse Proxy läuft, muss Express diesem vertrauen, damit die Session-Cookies korrekt gesetzt werden.
+app.set("trust proxy", 1);
 
 app.use(express.json());
 
