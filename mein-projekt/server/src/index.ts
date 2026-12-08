@@ -1,6 +1,5 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
 import { PrismaClient } from "./generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcrypt";
@@ -33,11 +32,6 @@ const adapter = new PrismaPg({
 
 const prisma = new PrismaClient({ adapter });
 const PgSessionStore = connectPgSimple(session);
-
-app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:4173"],
-  credentials: true,
-}));
 
 app.use(express.json());
 
