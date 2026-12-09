@@ -9,7 +9,13 @@ in einer PostgreSQL-Datenbank speichert.
 > **Hinweis:** Eine Kasse mit echter Zahlung ist bewusst nicht enthalten. Der Button
 > „Zur Kasse“ ist deaktiviert. Es werden keine Bestellungen oder Zahlungsdaten verarbeitet.
 
-**Live-Demo:** _folgt_
+**Live-Demo:** https://myshop-react-express.onrender.com
+
+Demo-Zugang zum Ausprobieren: E-Mail `demo@myshop.de`, Passwort `demo`
+(oder einfach selbst ein Konto registrieren).
+
+> Die Demo läuft auf einem kostenlosen Server, der bei Inaktivität schläft.
+> Der erste Aufruf kann daher bis zu einer Minute dauern.
 
 ## Screenshots
 
@@ -44,6 +50,7 @@ in einer PostgreSQL-Datenbank speichert.
 | Backend  | Node.js, Express 5, TypeScript, express-session, connect-pg-simple, bcrypt |
 | Datenbank | PostgreSQL, Prisma 7 (Schema, Migrationen, Seed) |
 | Qualität | ESLint |
+| Hosting  | Render (Express liefert Frontend und API aus), Neon (PostgreSQL) |
 
 ## Projektstruktur
 
