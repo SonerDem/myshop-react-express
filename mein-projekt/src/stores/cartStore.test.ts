@@ -23,7 +23,7 @@ describe("cartStore", () => {
     //Den Hoodie zweimal in Schwarz, Größe M hinzufügen
     useCartStore.getState().addItem(hoodie, "Black", "M");
     useCartStore.getState().addItem(hoodie, "Black", "M");
-    //Genau eine Position mit Menge 2 prüfen
+
     const items = useCartStore.getState().items;
     expect(items.length).toBe(1);
     expect(items[0].quantity).toBe(2);
@@ -36,5 +36,21 @@ describe("cartStore", () => {
     expect(items.length).toBe(2);
     expect(items[0].quantity).toBe(1);
     expect(items[1].quantity).toBe(1);
+  });
+  it("verringert die Menge um 1, wenn decreaseQuantity aufgerufen wird", () => {    
+    useCartStore.getState().addItem(hoodie, "Black", "M");
+    useCartStore.getState().addItem(hoodie, "Black", "M");
+    useCartStore.getState().decreaseQuantity(hoodie.id, "Black", "M");
+    
+    const items = useCartStore.getState().items;
+    expect(items.length).toBe(1);  
+    expect(items[0].quantity).toBe(1);      
+  });
+  it("entfernt die Position, wenn decreaseQuantity aufgerufen wird und die Menge 1 ist", () => {
+    useCartStore.getState().addItem(hoodie, "Black", "M");
+    useCartStore.getState().decreaseQuantity(hoodie.id, "Black", "M");
+
+    const items = useCartStore.getState().items;
+    expect(items.length).toBe(0);
   });
 });
