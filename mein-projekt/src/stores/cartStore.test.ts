@@ -53,4 +53,14 @@ describe("cartStore", () => {
     const items = useCartStore.getState().items;
     expect(items.length).toBe(0);
   });
+  it("entfernt die Position, wenn removeItem aufgerufen wird", () => {
+    useCartStore.getState().addItem(hoodie, "Black", "M");
+    useCartStore.getState().addItem(hoodie, "Black", "M");
+    useCartStore.getState().addItem(hoodie, "Gray", "M"); 
+    useCartStore.getState().removeItem(hoodie.id, "Black", "M");
+
+    const items = useCartStore.getState().items;
+    expect(items.length).toBe(1);
+    expect(items[0].color).toBe("Gray");
+  });
 });
