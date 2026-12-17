@@ -12,7 +12,7 @@ export default function Home() {
 
     async function loadProducts() {
       try {
-        const response = await fetch("http://localhost:3000/api/products", { signal: controller.signal });
+        const response = await fetch("/api/products", { signal: controller.signal });
         if (!response.ok) throw new Error("Produkte konnten nicht geladen werden.");
         setProducts(await response.json());
       } catch {
